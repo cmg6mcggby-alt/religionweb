@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Entweder / Oder — Room Game</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="#"><span class="brand-mark">↔</span><span>ENTWEDER<span class="muted">/</span>ODER</span></a>
+      <div class="live-pill"><i></i> MEHRSPIELER-LIVE</div>
+    </header>
+
+    <section id="home" class="view">
+      <div class="hero">
+        <div class="eyebrow"><span></span> DAS KLASSEN- & FRIENDS-GAME</div>
+        <h1>Eine Frage.<br><em>Zwei Seiten.</em></h1>
+        <p class="hero-copy">Stellt euch der Entscheidung. Stimmt ab und seht, wie die Gruppe tickt.</p>
+      </div>
+      <div class="home-grid">
+        <article class="panel create-panel">
+          <div class="panel-kicker">01 / NEUEN SPIELRAUM STARTEN</div>
+          <h2>Du bist dran.</h2>
+          <label for="hostName">Dein Name</label>
+          <input id="hostName" maxlength="18" placeholder="z. B. Alex" autocomplete="nickname">
+          <label for="questionCount">Wie viele Fragen?</label>
+          <div class="range-head"><strong id="rangeValue">20 Fragen</strong><span>10 — 100</span></div>
+          <input id="questionCount" class="range" type="range" min="10" max="100" step="10" value="20">
+          <button id="createBtn" class="primary-btn">Raum erstellen <span>↗</span></button>
+          <p class="microcopy">Du bekommst einen vierstelligen Zugangscode zum Teilen.</p>
+        </article>
+        <article class="panel join-panel">
+          <div class="panel-kicker">02 / SPIELRAUM BEITRETEN</div>
+          <h2>Schon ein Code?</h2>
+          <p class="subcopy">Gib den Code ein, den dir die Person geschickt hat.</p>
+          <label for="joinCode">Raumcode</label>
+          <input id="joinCode" class="code-input" maxlength="4" inputmode="numeric" placeholder="0000">
+          <label for="joinName">Dein Name</label>
+          <input id="joinName" maxlength="18" placeholder="Wie sollen wir dich nennen?" autocomplete="nickname">
+          <button id="joinBtn" class="secondary-btn">Beitreten <span>→</span></button>
+          <p class="microcopy">Bis zu 40 Personen pro Spielraum.</p>
+        </article>
+      </div>
+      <div class="bottom-note"><span>✦</span> Keine Anmeldung nötig. Einfach Code teilen und losspielen.</div>
+    </section>
+
+    <section id="game" class="view hidden">
+      <div class="game-top">
+        <button id="leaveBtn" class="back-btn">← Verlassen</button>
+        <div class="room-chip">RAUM <strong id="roomCodeDisplay">----</strong><button id="copyCode" title="Code kopieren">▢</button></div>
+        <div class="players-chip"><span>●</span> <b id="playerCount">1</b> dabei</div>
+      </div>
+      <div class="game-meta">
+        <div><span class="eyebrow">ENTSCHEIDUNG</span><h2 id="questionNumber">FRAGE 01 <span>/ 20</span></h2></div>
+        <div class="progress-track"><div id="progressBar"></div></div>
+      </div>
+      <div id="playingArea">
+        <div class="question-intro">WAS WÄHLST DU?</div>
+        <div class="choice-grid">
+          <button class="choice choice-a" data-choice="0"><span class="choice-letter">A</span><span id="optionA">Option A</span><b>WÄHLEN ↗</b></button>
+          <div class="or-divider">ODER</div>
+          <button class="choice choice-b" data-choice="1"><span class="choice-letter">B</span><span id="optionB">Option B</span><b>WÄHLEN ↗</b></button>
+        </div>
+        <div id="voteStatus" class="vote-status">Wähle deine Antwort — du kannst sie ändern, solange die Frage läuft.</div>
+        <div class="results-panel">
+          <div class="results-heading"><span>AKTUELLES ERGEBNIS</span><span id="voteCount">0 Stimmen</span></div>
+          <div class="bar-row"><div class="bar-label"><span id="resultLabelA">Option A</span><strong id="percentA">0%</strong></div><div class="bar-track"><div id="barA"></div></div></div>
+          <div class="bar-row"><div class="bar-label"><span id="resultLabelB">Option B</span><strong id="percentB">0%</strong></div><div class="bar-track"><div id="barB"></div></div></div>
+          <div id="waitingText" class="waiting-text">Noch keine Stimmen — sei die erste Person!</div>
+        </div>
+        <div class="host-controls hidden" id="hostControls"><button id="nextBtn" class="primary-btn">Nächste Frage <span>→</span></button><p id="hostHint">Alle müssen abgestimmt haben.</p></div>
+      </div>
+      <div id="finishedArea" class="finished hidden">
+        <div class="finish-icon">✦</div><div class="eyebrow">RUNDE ABGESCHLOSSEN</div>
+        <h2>Das war's.<br><em>Gut entschieden.</em></h2>
+        <p id="finishSummary">Ihr habt alle Fragen geschafft.</p>
+        <div class="final-score" id="finalScore"></div>
+        <button id="backHomeBtn" class="primary-btn">Zur Startseite <span>↗</span></button>
+      </div>
+      <aside class="players-panel"><div class="players-title">IM SPIELRAUM <span id="playerTotal">1</span></div><div id="playerList" class="player-list"></div></aside>
+    </section>
+    <div id="toast" class="toast hidden"></div>
+    <footer>ENTWEDER / ODER <span>·</span> ENTSCHEIDEN MACHT SPASS.</footer>
+  </main>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
