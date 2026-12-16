@@ -1,8 +1,8 @@
 {
-  "name": "entweder-oder-room",
+  "name": "entweder-oder-lobby",
   "version": "1.0.0",
   "private": true,
-  "description": "Multiplayer Entweder-oder-Spiel mit Raumcodes",
+  "description": "Kahoot-aehnliches Quiz mit Host und 4-stelligem Join-Code",
   "main": "server.js",
   "scripts": { "start": "node server.js" },
   "dependencies": {
